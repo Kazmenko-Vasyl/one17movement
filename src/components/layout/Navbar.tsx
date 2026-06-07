@@ -30,7 +30,7 @@ export default function Navbar() {
         <a
           href="#hero"
           onClick={() => setOpen(false)}
-          className="font-serif text-2xl font-semibold tracking-tight text-ink"
+          className="font-serif text-2xl font-semibold tracking-tight text-ua-blue"
         >
           Isaiah 1:17
         </a>

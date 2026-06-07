@@ -36,12 +36,22 @@ export default function Hero() {
           className="mt-8 min-h-[1.1em] text-[clamp(1.5rem,9.5vw,9rem)] font-bold leading-none tracking-tight text-ink"
         />
 
-        {/* Bible verse — right under the wordmark */}
+        {/* Bible verse — types in like the wordmark. The invisible copy
+            reserves the final height so the layout doesn't jump while typing. */}
         <div className="mt-5 max-w-2xl">
-          <blockquote className="font-serif text-2xl italic leading-snug text-ink sm:text-3xl">
-            “Learn to do good; seek justice, correct oppression; bring justice to
-            the fatherless, plead the widow’s cause.”
-          </blockquote>
+          <div className="relative font-serif text-2xl italic leading-snug sm:text-3xl">
+            <span className="invisible" aria-hidden="true">
+              “Learn to do good; seek justice, correct oppression; bring justice
+              to the fatherless, plead the widow’s cause.”
+            </span>
+            <Typewriter
+              as="blockquote"
+              text="“Learn to do good; seek justice, correct oppression; bring justice to the fatherless, plead the widow’s cause.”"
+              startDelay={300}
+              speed={40}
+              className="absolute inset-0 text-ink"
+            />
+          </div>
           <p className="mt-4 text-sm uppercase tracking-[0.3em] text-ua-blue">
             Isaiah 1:17
           </p>

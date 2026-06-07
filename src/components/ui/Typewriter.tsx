@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ElementType } from "react";
 
 type TypewriterProps = {
   text: string;
@@ -9,15 +9,18 @@ type TypewriterProps = {
   startDelay?: number;
   /** ms between letters */
   speed?: number;
+  /** element to render as (default h1) */
+  as?: ElementType;
 };
 
-// Reveals `text` one letter at a time (recursive setTimeout), with a blinking
-// caret. Digits are tinted with the brand accent. Respects reduced-motion.
+// Reveals `text` one letter at a time (recursive setTimeout). Digits are tinted
+// with the brand accent. Respects reduced-motion.
 export default function Typewriter({
   text,
   className,
   startDelay = 400,
   speed = 130,
+  as: Tag = "h1",
 }: TypewriterProps) {
   const [count, setCount] = useState(0);
 
@@ -46,7 +49,7 @@ export default function Typewriter({
   }, [text, startDelay, speed]);
 
   return (
-    <h1 className={className} aria-label={text}>
+    <Tag className={className} aria-label={text}>
       <span aria-hidden="true">
         {text.split("").slice(0, count).map((ch, i) => (
           <span key={i} className={/\d/.test(ch) ? "text-accent-strong" : undefined}>
@@ -54,6 +57,6 @@ export default function Typewriter({
           </span>
         ))}
       </span>
-    </h1>
+    </Tag>
   );
 }
