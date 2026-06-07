@@ -45,8 +45,6 @@ export default function Typewriter({
     };
   }, [text, startDelay, speed]);
 
-  const done = count >= text.length;
-
   return (
     <h1 className={className} aria-label={text}>
       <span aria-hidden="true">
@@ -56,10 +54,6 @@ export default function Typewriter({
           </span>
         ))}
       </span>
-      <span
-        aria-hidden="true"
-        className={`type-caret ${done ? "type-caret--done" : ""}`}
-      />
     </h1>
   );
 }

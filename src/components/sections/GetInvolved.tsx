@@ -1,8 +1,35 @@
-// GetInvolved — structural stub. Design/content to be added later.
+import Section from "@/components/ui/Section";
+
+// Get involved — donation / partnership CTA. Links are placeholders until the
+// donation flow is built.
 export default function GetInvolved() {
   return (
-    <section id="get-involved" aria-label="Get involved">
-      {/* TODO: donate / volunteer / partner CTAs (wired to real flows later) */}
-    </section>
+    <Section id="get-involved" className="bg-ink text-paper">
+      <p className="text-xs uppercase tracking-[0.3em] text-paper/50">
+        Stand with us
+      </p>
+      <h2 className="mt-4 max-w-3xl text-4xl font-bold tracking-tight sm:text-5xl">
+        Defend the fatherless. Strengthen families. Restore hope.
+      </h2>
+      <p className="mt-6 max-w-2xl text-lg text-paper/70">
+        Your support helps provide Gospel-centered refuge through Camp Canaan and
+        trusted partner ministries serving children and families affected by war
+        and displacement.
+      </p>
+      <div className="mt-10 flex flex-wrap gap-4">
+        <a
+          href="#"
+          className="rounded-full bg-accent px-7 py-3 text-lg font-medium text-ink transition-colors hover:bg-accent-strong"
+        >
+          Donate
+        </a>
+        <a
+          href="#"
+          className="rounded-full border border-paper/30 px-7 py-3 text-lg font-medium text-paper transition-colors hover:bg-paper/10"
+        >
+          Partner with us
+        </a>
+      </div>
+    </Section>
   );
 }

@@ -1,9 +1,41 @@
-// Footer — structural stub. Design/styling to be added later.
+const links = [
+  { href: "#mission", label: "Mission" },
+  { href: "#goals", label: "Goals" },
+  { href: "#activities", label: "Activities" },
+  { href: "#get-involved", label: "Get involved" },
+];
+
 export default function Footer() {
   return (
-    <footer>
-      {/* TODO: nav links, socials, newsletter, copyright */}
-      <small>© {new Date().getFullYear()} one17movement</small>
+    <footer className="border-t border-ink/10 px-6 py-16 lg:px-10">
+      <div className="mx-auto flex max-w-7xl flex-col gap-10 sm:flex-row sm:items-start sm:justify-between">
+        <div>
+          <p className="text-2xl font-semibold tracking-tight text-ink">
+            one17movement
+          </p>
+          <p className="mt-3 max-w-xs text-sm text-ink/60">
+            Defending vulnerable children and families affected by war and
+            displacement.
+          </p>
+        </div>
+        <nav className="flex flex-col gap-3" aria-label="Footer">
+          {links.map((link) => (
+            <a
+              key={link.href}
+              href={link.href}
+              className="text-ink/70 transition-colors hover:text-ink"
+            >
+              {link.label}
+            </a>
+          ))}
+        </nav>
+      </div>
+
+      <div className="mx-auto mt-12 flex max-w-7xl flex-col gap-2 border-t border-ink/10 pt-6 text-xs text-ink/40 sm:flex-row sm:justify-between">
+        <p>© {new Date().getFullYear()} one17movement. All rights reserved.</p>
+        {/* TODO: confirm exact Vecteezy attribution (author) if on the free license */}
+        <p>Family illustration via Vecteezy.</p>
+      </div>
     </footer>
   );
 }
