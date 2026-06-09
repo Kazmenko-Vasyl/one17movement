@@ -1,23 +1,18 @@
-import Navbar from "@/components/layout/Navbar";
-import Footer from "@/components/layout/Footer";
+import HomeIntro from "@/components/sections/HomeIntro";
 import Hero from "@/components/sections/Hero";
-import Mission from "@/components/sections/Mission";
-import Goals from "@/components/sections/Goals";
-import Activities from "@/components/sections/Activities";
-import GetInvolved from "@/components/sections/GetInvolved";
+import ImpactPreview from "@/components/sections/ImpactPreview";
+import VerseBlock from "@/components/ui/VerseBlock";
 
 export default function Home() {
   return (
     <>
-      <Navbar />
-      <main className="flex-1">
-        <Hero />
-        <Mission />
-        <Goals />
-        <Activities />
-        <GetInvolved />
-      </main>
-      <Footer />
+      <HomeIntro />
+      <Hero />
+      {/* Mobile only: the verse lives here, below the (clean) hero. */}
+      <section className="px-6 pb-16 text-center md:hidden">
+        <VerseBlock className="mx-auto max-w-2xl" />
+      </section>
+      <ImpactPreview />
     </>
   );
 }

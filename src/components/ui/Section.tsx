@@ -20,7 +20,7 @@ export default function Section({
   return (
     <section
       id={id}
-      className={`scroll-mt-24 px-6 py-24 sm:py-32 lg:px-10 ${className}`}
+      className={`px-6 pb-24 pt-36 sm:pb-32 sm:pt-44 lg:px-10 ${className}`}
     >
       <div className="mx-auto max-w-5xl">
         {eyebrow && (

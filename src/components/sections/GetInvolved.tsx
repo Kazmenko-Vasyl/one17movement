@@ -1,7 +1,7 @@
+import Link from "next/link";
 import Section from "@/components/ui/Section";
 
-// Get involved — donation / partnership CTA. Links are placeholders until the
-// donation flow is built.
+// Get involved — volunteer / partner CTA. ("Give" handles donations.)
 export default function GetInvolved() {
   return (
     <Section id="get-involved" className="bg-ink text-paper">
@@ -17,12 +17,12 @@ export default function GetInvolved() {
         and displacement.
       </p>
       <div className="mt-10 flex flex-wrap gap-4">
-        <a
-          href="#"
+        <Link
+          href="/give"
           className="rounded-full bg-accent px-7 py-3 text-lg font-medium text-ink transition-colors hover:bg-accent-strong"
         >
-          Donate
-        </a>
+          Give
+        </Link>
         <a
           href="#"
           className="rounded-full border border-paper/30 px-7 py-3 text-lg font-medium text-paper transition-colors hover:bg-paper/10"
